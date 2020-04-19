@@ -176,24 +176,31 @@ _\*if scope `users:read` is not available, the user object will only contain an 
 | Properties | Type                                                                                                                                 | Required |
 | ---------- | ------------------------------------------------------------------------------------------------------------------------------------ | -------- |
 | children   | array of [Actions](#actions), [Context](#context), [Divider](#divider), [ImageBlock](#imageblock), or [Section](#section) components | yes      |
-| title      | string or [Text](#text)                                                                                                              | no       |
+| onLoad      | [InteractionCallback](#interaction-callback)                                                                                                              | no       |
 
 **Example:**
 
 ````tsx
 export function HomeApp({ useState, useModal, user }: PheliaHomeProps) {
   const [counter, setCounter] = useState("counter", 0);
+  const [notifications, setNotifications] = useState("notifications", []);
   const [form, setForm] = useState("form");
 
-  const openModal = useModal("modal", MyModal, event =>
+  const openModal = useModal("modal", MyModal, (event) =>
     setForm(JSON.stringify(event.form, null, 2))
   );
 
   return (
-    <Home>
+    <Home
+      onLoad={async (event) => {
+        const notifications = await fetchNotifications(event.user);
+        setNotifications(notifications);
+      }}
+    >
       <Section>
         <Text emoji>Hey there {user.username} :wave:</Text>
         <Text type="mrkdwn">*Counter:* {counter}</Text>
+        <Text type="mrkdwn">*Notifications:* {notifications.length}</Text>
       </Section>
 
       <Actions>
