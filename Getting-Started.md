@@ -12,7 +12,7 @@ $ cp .env.example .env
 ## File overview
 
 - [`src/server.ts`](https://github.com/maxchehab/phelia-message-example/blob/master/src/server.ts) - A simple express server that handles webhook responses.
-- [`src/random-image.ts`](https://github.com/maxchehab/phelia-message-example/blob/master/src/random-image.tsx) - A message component to display random dog images.
+- [`src/random-image.tsx`](https://github.com/maxchehab/phelia-message-example/blob/master/src/random-image.tsx) - A message component to display random dog images.
 - [`.env`](https://github.com/maxchehab/phelia-message-example/blob/master/.env.example) - A file with necessary environment variables
 
 # Setting up the Slack App
@@ -20,7 +20,7 @@ $ cp .env.example .env
 1. Go to https://api.slack.com/apps and select **Create New App**.
 2. Set a **Request URL** and an **Options Load URL** in the **Interactivity & Shortcuts** page of your Slack application. You may need to use a reverse proxy like [ngrok](https://ngrok.com) for local development.
   ![setting up interactive webhooks](https://raw.githubusercontent.com/maxchehab/phelia/master/screenshots/interactive-webhook-setup.png)
-3. Under **OAuth & Permissions** add a `chat:write scope`. After you install the app into a workspace you can grab the **Bot User OAuth Access Token**. Save this value as the `SLACK_TOKEN` value in your `.env`.
+3. Under **OAuth & Permissions** add a `chat:write` scope. After you install the app into a workspace you can grab the **Bot User OAuth Access Token**. Save this value as the `SLACK_TOKEN` value in your `.env`.
 4. Back under **Basic Information** you will need to grab your **Signing Secret**. Save this value as the `SLACK_SIGNING_SECRET` in your `env`.
 
 # Posting the message
