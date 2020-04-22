@@ -1,4 +1,4 @@
-This guide will show you how to configure Phelia to post an interactive Slack messages.
+This guide will show you how to configure Phelia to post an interactive Slack message.
 
 # Using the example project
 Clone and setup the example project:
